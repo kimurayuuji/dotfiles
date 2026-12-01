@@ -1,0 +1,13 @@
+[user]
+	name = Yuji Kimura
+	email = yuji.a.kimura@accenture.com
+[merge]
+	tool = nvimdiff
+[mergetool "nvimdiff"]
+	path = nvim
+[fetch]
+	prune = true
+[pull]
+	rebase = true
+[mergetool]
+	keepBackup = false

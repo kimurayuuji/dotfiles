@@ -1,0 +1,2 @@
+REGEXP ((http|https|ftp|gopher|gemini|mailto):(//)?[A-Za-z0-9/?#@!$&'*+,;=._~%-]*[A-Za-z0-9/#@!$&'*+_~%-]|(www|ftp)[0-9]?\.[-a-z0-9.]+)
+COMMAND /home/yuji/.config/tmux/scripts/urlview-open.sh
