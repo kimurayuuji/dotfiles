@@ -1,3 +1,5 @@
+# Add deno completions to search path
+if [[ ":$FPATH:" != *":/home/y_kimura/.zsh/completions:"* ]]; then export FPATH="/home/y_kimura/.zsh/completions:$FPATH"; fi
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -177,7 +179,7 @@ bindkey '^g' ghq-fzf
 # Use Alt + Backspace for backward-kill-word instead of Ctrl + w
 bindkey '^[^?' backward-kill-word
 
-. "/home/yuji/.deno/env"
+. "/home/y_kimura/.deno/env"
 
 source ${HOME}/ghq/github.com/yuki-yano/zeno.zsh/zeno.zsh
 
@@ -197,3 +199,9 @@ export BROWSER="wslview"
 export PATH=$PATH:~/tools/apache-jmeter-5.6.3/bin
 
 eval "$(mise activate zsh)"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+. "/home/y_kimura/.deno/env"
+alias bat='batcat'

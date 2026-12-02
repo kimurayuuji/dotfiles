@@ -39,9 +39,9 @@ snippets:
     keyword: cl
     snippet: claude --model claude-sonnet-5
   # gemini
-  - name: gemini
-    keyword: g
-    snippet: cd ~/gemini{{}}; gemini
+  - name: gemini-3.5-flash-lite
+    keyword: ge
+    snippet: gemini -m gemini-3.5-flash-lite
   # zoxide
   - name: zoxide query
     keyword: Z
