@@ -18,26 +18,26 @@ title_format   = "Yazi: {cwd}"
 
 [opener]
 edit = [
-	{ run = 'tmux neww "${EDITOR} \"$1\""', desc = 'Edit', for = "unix", block = true },
+        { run = 'tmux neww "${EDITOR:-nvim} \"%s\""', desc = 'Edit', for = "unix", block = true },
 ]
 edit_here = [
-	{ run = '${EDITOR} "$1"', desc = 'Edit here', for = "unix", block = true },
+	{ run = '${EDITOR:-nvim} "%s"', desc = 'Edit here', for = "unix", block = true },
 ]
 play = [
-  { run = 'explorer.exe "$(wslpath -w "$1")" &', desc = "Play", for = "linux" },
+  { run = 'explorer.exe "$(wslpath -w %s)" &', desc = "Play", for = "linux" },
 ]
 open = [
-	{ run = 'explorer.exe "$(wslpath -w "$1")" &', desc = "Open", for = "linux" },
+	{ run = 'explorer.exe "$(wslpath -w %s)" &', desc = "Open", for = "linux" },
 ]
 reveal = [
-	{ run = 'explorer.exe /select,$(wslpath -w "$1") &', desc = "Reveal", for = "linux" },
+	{ run = 'explorer.exe /select,"$(wslpath -w %s)" &', desc = "Reveal", for = "linux" },
 ]
 extract = [
-	{ run = "7z x $1", desc = "Extract here" },
+	{ run = "7z x %s", desc = "Extract here" },
 ]
 download = [
-	{ run = "ya emit download --open $1", desc = "Download and open" },
-	{ run = "ya emit download $1",        desc = "Download" },
+	{ run = "ya emit download --open %s", desc = "Download and open" },
+	{ run = "ya emit download %s",        desc = "Download" },
 ]
 
 [open]
