@@ -58,6 +58,22 @@ if vim.g.vscode then
   vim.keymap.set("n", "gr", [[<Cmd>call VSCodeNotify('editor.action.referenceSearch.trigger')<CR>]])
   vim.keymap.set("n", "gR", [[<Cmd>call VSCodeNotify('references-view.findReferences')<CR>]])
   vim.keymap.set("n", "za", [[<Cmd>call VSCodeNotify('editor.toggleFold')<CR>]])
-  vim.keymap.set("n", "<leader>fy", [[<Cmd>call VSCodeNotify('copyRelativeFilePath')<CR>]], { desc = "Copy Relative File Path" })
-  vim.keymap.set("n", "<leader>fY", [[<Cmd>call VSCodeNotify('copyFilePath')<CR>]], { desc = "Copy Absolute File Path" })
+  vim.keymap.set(
+    "n",
+    "<leader>fy",
+    [[<Cmd>call VSCodeNotify('copyRelativeFilePath')<CR>]],
+    { desc = "Copy Relative File Path" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>fY",
+    [[<Cmd>call VSCodeNotify('copyFilePath')<CR>]],
+    { desc = "Copy Absolute File Path" }
+  )
+  vim.keymap.set("n", "]d", function()
+    vim.fn.VSCodeNotify("editor.action.marker.next")
+  end)
+  vim.keymap.set("n", "[d", function()
+    vim.fn.VSCodeNotify("editor.action.marker.prev")
+  end)
 end
